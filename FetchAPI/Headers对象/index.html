@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>得到所有的省份数据</button>
+    <script>
+      function getCommonHeaders() {
+        return new Headers({
+          a: 1,
+          b: 2,
+        });
+      }
+      function printHeaders(headers) {
+        const datas = headers.entries();
+        for (const pair of datas) {
+          console.log(`key:${pair[0]},value:${pair[1]}`);
+        }
+      }
+      let req = null;
+      function getRequestInfo() {
+        if (!req) {
+          const url = 'http://study.yuanjin.tech/api/local';
+          const headers = getCommonHeaders();
+          console.log(headers.get('a'));
+          headers.set('a', 3);
+          headers.append('c', 6);
+          req = new Request(url, { headers });
+          printHeaders(headers);
+          console.log(headers.has('c'));
+          console.log(headers.get('a'));
+        }
+        return req.clone();
+      }
+
+      async function getProvinces() {
+        const resp = await fetch(getRequestInfo());
+        printHeaders(resp.headers);
+        const result = await getJSON(resp);
+        console.log(result);
+      }
+
+      async function getJSON(resp) {
+        return await resp.json();
+      }
+
+      document.querySelector('button').onclick = function () {
+        getProvinces();
+      };
+    </script>
+  </body>
+</html>

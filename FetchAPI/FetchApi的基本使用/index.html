@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>点击获取所有的省份数据</button>
+    <script>
+      async function getProvinces() {
+        const url = 'http://study.yuanjin.tech/api/local';
+        // const config = {
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: {
+        //     a: `{'x':'1','y':'2'}`,
+        // }
+        try {
+          const resp = await fetch(url);
+          const result = await resp.json();
+          console.log(result);
+        } catch (err) {
+          console.log(err);
+        }
+      }
+
+      document.querySelector('button').onclick = function () {
+        getProvinces();
+      };
+    </script>
+  </body>
+</html>
